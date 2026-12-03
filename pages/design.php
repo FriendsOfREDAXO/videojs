@@ -13,11 +13,13 @@ if ('post' === rex_request::requestMethod()) {
     } elseif (rex_request::post('reset', 'bool', false)) {
         $addon->setConfig('design', []);
         $addon->setConfig('skin', 'default');
+        FriendsOfRedaxo\VideoJs\VideoJs::writeDesign([]);
         $message = rex_view::success(rex_i18n::msg('videojs_design_reset_done'));
     } else {
         $posted = rex_request::post('vars', 'array', []);
         $clean = Design::clean($posted);
         $addon->setConfig('design', $clean);
+        FriendsOfRedaxo\VideoJs\VideoJs::writeDesign($clean);
         $addon->setConfig('skin', Design::skin(rex_request::post('skin', 'string', 'default')));
         $rejected = array_diff(array_keys(array_filter($posted, static fn ($v): bool => '' !== trim((string) $v))), array_keys($clean));
         $message = [] === $rejected
@@ -82,7 +84,8 @@ $toolbar = '<div class="btn-group videojs-preview-bg" role="group" aria-label="'
     . '<button type="button" class="btn btn-default btn-xs" data-bg="dark" aria-pressed="false">' . rex_i18n::msg('videojs_design_bg_dark') . '</button></div>';
 
 $css = Design::css($values);
-$export = '<details class="videojs-css-export"><summary>' . rex_i18n::msg('videojs_design_css') . '</summary><p class="help-block">' . rex_i18n::msg('videojs_design_css_help') . '</p><pre><code data-videojs-css>' . rex_escape('' !== $css ? $css : ':root{}') . '</code></pre></details>';
+$file = (string) $addon->getConfig('design_file', '');
+$export = '<details class="videojs-css-export"><summary>' . rex_i18n::msg('videojs_design_css') . '</summary><p class="help-block">' . rex_i18n::msg('videojs_design_css_help') . ('' !== $file ? ' <code>' . rex_escape(FriendsOfRedaxo\VideoJs\Rex\RexAssets::absolute(rex_url::addonAssets('videojs', 'design/' . $file))) . '</code>' : '') . '</p><pre><code data-videojs-css>' . rex_escape('' !== $css ? $css : ':root{}') . '</code></pre></details>';
 
 echo $message;
 $fragment = new rex_fragment();

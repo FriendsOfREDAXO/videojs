@@ -115,7 +115,8 @@ Leere Felder behalten den Standard von Video.js. Ungültige Werte werden markier
 
 ![Gestaltung: Aussehen, Farben, Ecken und Größe mit Live-Vorschau](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-gestaltung.png)
 
-Die Gestaltung erscheint als kleine Stylesheet-Regel (`:root{--videojs-accent:…}`) nur auf Seiten mit Player. Dieselben
+Die Gestaltung landet als kleine Datei (`assets/addons/videojs/design/videojs-design-{prüfsumme}.css`) im Seitenkopf –
+nur auf Seiten mit Player und ohne Inline-Styles, also auch mit strenger Content-Security-Policy. Dieselben
 Variablen lassen sich auch im Stylesheet der Website setzen, etwa je Bereich:
 
 ```css

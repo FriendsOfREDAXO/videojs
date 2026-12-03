@@ -47,4 +47,4 @@ videojs_design_bg_light = light
 videojs_design_bg_dark = dark
 videojs_design_no_media = Upload a video or audio to the media pool for the preview.
 videojs_design_css = CSS
-videojs_design_css_help = This is how the addon outputs the design on pages with a player. The same variables can also be set in the site's stylesheet.
+videojs_design_css_help = The addon writes the design to a file and links it only on pages with a player (no inline styles, CSP). The same variables can also be set in the site's stylesheet. File:

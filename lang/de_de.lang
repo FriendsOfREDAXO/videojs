@@ -47,4 +47,4 @@ videojs_design_bg_light = hell
 videojs_design_bg_dark = dunkel
 videojs_design_no_media = Für die Vorschau ein Video oder Audio in den Medienpool laden.
 videojs_design_css = CSS
-videojs_design_css_help = So gibt das AddOn die Gestaltung auf Seiten mit Player aus. Dieselben Variablen lassen sich auch im Stylesheet der Website setzen.
+videojs_design_css_help = Das AddOn schreibt die Gestaltung als Datei und bindet sie nur auf Seiten mit Player ein (keine Inline-Styles, CSP). Dieselben Variablen lassen sich auch im Stylesheet der Website setzen. Datei:

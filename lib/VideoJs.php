@@ -50,14 +50,35 @@ final class VideoJs
         if (false !== stripos($html, '<oembed') || false !== stripos($html, '<video') || false !== stripos($html, '<iframe')) {
             $html = Embed::rewrite($html, ['video' => (bool) $addon->getConfig('rewrite_video', true), 'iframes' => (bool) $addon->getConfig('rewrite_iframes', false)]);
         }
-        $html = Head::inject($html);
-        // Gestaltung (Design-Seite) als Stylesheet-Regel – keine style-Attribute an den Playern
-        $css = \Klxm\VideojsBase\Design::css((array) $addon->getConfig('design', []));
-        if ('' !== $css && str_contains($html, 'data-videojs-base') && !str_contains($html, 'data-videojs-design') && false !== ($pos = stripos($html, '</head>'))) {
-            $html = substr($html, 0, $pos) . '<style data-videojs-design>' . $css . '</style>' . substr($html, $pos);
+        return Head::inject($html, self::designUrl());
+    }
+
+    /**
+     * Gestaltung als Datei (strenge CSP: keine Inline-Styles). Wird beim Speichern der Design-Seite geschrieben;
+     * fehlt sie (Neuinstallation, gelöschte Assets), entsteht sie hier neu.
+     */
+    public static function designUrl(): string
+    {
+        $addon = rex_addon::get('videojs');
+        $values = (array) $addon->getConfig('design', []);
+        if ([] === $values) {
+            return '';
+        }
+        $name = (string) $addon->getConfig('design_file', '');
+        if ('' === $name || !is_file($addon->getAssetsPath('design/' . $name))) {
+            $name = (string) self::writeDesign($values);
         }
 
-        return $html;
+        return '' === $name ? '' : Rex\RexAssets::absolute(\rex_url::addonAssets('videojs', 'design/' . $name));
+    }
+
+    /** Schreibt die Design-Datei und merkt sich ihren Namen */
+    public static function writeDesign(array $values): ?string
+    {
+        $name = \Klxm\VideojsBase\Design::file(rex_addon::get('videojs')->getAssetsPath('design'), $values);
+        rex_addon::get('videojs')->setConfig('design_file', (string) $name);
+
+        return $name;
     }
 
     /** Vorschau des Players in der Detailansicht des Medienpools */
