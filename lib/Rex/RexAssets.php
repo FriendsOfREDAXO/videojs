@@ -14,14 +14,19 @@ final class RexAssets implements Assets
         $addon = rex_addon::get('videojs');
         $path = $addon->getAssetsPath('dist/' . $file);
         $version = $addon->getVersion() . (is_file($path) ? '-' . filemtime($path) : '');
-        // rex_url liefert im Frontend relative Pfade (./assets/…) – für Unterseiten absolut machen
-        $url = rex_url::addonAssets('videojs', 'dist/' . $file);
+        return self::absolute(rex_url::addonAssets('videojs', 'dist/' . $file)) . '?v=' . rawurlencode($version);
+    }
+
+    /** rex_url liefert im Frontend relative Pfade (./assets/…, im Backend ../assets/…) – für Unterseiten absolut machen */
+    public static function absolute(string $url): string
+    {
         if (str_starts_with($url, './')) {
-            $url = '/' . substr($url, 2);
-        } elseif (str_starts_with($url, '../')) {
-            $url = '/' . ltrim(substr($url, 3), '/');
+            return '/' . substr($url, 2);
+        }
+        if (str_starts_with($url, '../')) {
+            return '/' . ltrim(substr($url, 3), '/');
         }
 
-        return $url . '?v=' . rawurlencode($version);
+        return $url;
     }
 }

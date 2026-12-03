@@ -5,6 +5,8 @@ YouTube und Vimeo – barrierefrei, mit deutscher Oberfläche und datenschutzfre
 [consent_kit](https://github.com/FriendsOfREDAXO/consent_kit) zusammen und macht aus Videos in TinyMCE und CKEditor 5
 automatisch Player.
 
+![Video-Player mit Standbild aus dem Medienpool](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/player-poster.jpg)
+
 Der Player-Teil ist der gemeinsame Kern [klxm/videojs_base](https://github.com/KLXM/videojs_base), den auch die
 Fassung für REDAXO 6 und KLXM Studio nutzen.
 
@@ -19,6 +21,10 @@ Fassung für REDAXO 6 und KLXM Studio nutzen.
 - **Untertitel, Kapitel, Vorschaubilder** auf der Zeitleiste
 - **Editor-Inhalte:** Videos aus TinyMCE (Plugin for_oembed, Medien-Dialog) und CKEditor 5 werden zu Playern
 - Oberfläche in der Sprache der Seite, Tastaturbedienung, Fokusrahmen, keine Inline-Stile (CSP)
+
+![Wiedergabe mit Untertiteln und Bedienleiste](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/player-untertitel.jpg)
+
+![Audio-Player](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/player-audio.png)
 
 ## In Modulen und Templates
 
@@ -67,7 +73,9 @@ Zu einem Video `film.mp4` sucht der Player gleichnamige Dateien und nimmt sie mi
 | `film.vtt` | Untertitel in der Sprache der Seite |
 | `film.chapters.de.vtt` | Kapitel |
 
-Den Titel nimmt der Player aus dem Titel des Mediums. In der Detailansicht des Medienpools erscheint eine Vorschau.
+Den Titel nimmt der Player aus dem Titel des Mediums. In der Detailansicht des Medienpools erscheint eine Vorschau:
+
+![Medienpool: Vorschau des Players und Feld „Vorschaubild (Video)“](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-medienpool.png)
 
 ## Editoren
 
@@ -79,23 +87,43 @@ Den Titel nimmt der Player aus dem Titel des Mediums. In der Detailansicht des M
 
 Die Umwandlung passiert im Ausgabefilter, vor dem von consent_kit. Stylesheet und Modul kommen nur auf Seiten mit Player.
 
+![Einstellungen: Videos aus Editoren und Datenschutz](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-einstellungen.png)
+
 ## Datenschutz und consent_kit
 
 Mit consent_kit (ab 1.9) erscheinen YouTube und Vimeo im 2-Klick-Platzhalter. Erst nach „Inhalt einmal laden“ oder
 „immer erlauben“ entsteht der Player – und auch dann lädt der Anbieter erst beim Abspielen. Das Standbild im
 Platzhalter liefert consent_kit vom eigenen Server; der Browser fragt dabei nicht bei YouTube oder Vimeo an.
 
+| Vor der Einwilligung | Nach „Inhalt einmal laden“ |
+|---|---|
+| ![YouTube im Platzhalter von consent_kit, mit Standbild vom eigenen Server](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/youtube-platzhalter.jpg) | ![YouTube-Player mit Standbild – YouTube lädt erst beim Abspielen](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/youtube-player.jpg) |
+
 Ohne consent_kit lädt der Player YouTube/Vimeo ebenfalls erst beim Klick auf „Abspielen“. Ob das für eure Website
 reicht, entscheidet eure Datenschutzberatung.
 
 ## Gestaltung
 
-Akzentfarbe in den Einstellungen, oder im Stylesheet der Website:
+Unter **Video.js → Gestaltung** stellt ihr das Aussehen aller Player ein – mit Vorschau an echten Videos und Audios aus
+dem Medienpool, auf hellem und dunklem Hintergrund:
+
+- **Aussehen:** *Milchglas* (Bedienleiste halbtransparent über dem Bild, Standard von Video.js) oder *Neutral* (schlicht, flach)
+- **Akzentfarbe** und **Schrift auf Akzentfarbe**, **Rahmen**, **Fokusrahmen**
+- **Ecken**, **Größe der Bedienelemente** (z. B. 18px für größere Schaltflächen), **Schrift**
+
+Leere Felder behalten den Standard von Video.js. Ungültige Werte werden markiert und nicht gespeichert.
+
+![Gestaltung: Aussehen, Farben, Ecken und Größe mit Live-Vorschau](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-gestaltung.png)
+
+Die Gestaltung landet als kleine Datei (`assets/addons/videojs/design/videojs-design-{prüfsumme}.css`) im Seitenkopf –
+nur auf Seiten mit Player und ohne Inline-Styles, also auch mit strenger Content-Security-Policy. Dieselben
+Variablen lassen sich auch im Stylesheet der Website setzen, etwa je Bereich:
 
 ```css
 :root {
     --videojs-accent: #0071a5;     /* Fortschritt, aktive Elemente */
     --videojs-radius: 8px;         /* Ecken */
+    --videojs-scale: 18px;         /* Größe der Bedienelemente */
     --videojs-font: inherit;       /* Schrift */
 }
 ```
