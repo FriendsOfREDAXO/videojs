@@ -14,6 +14,7 @@ page:
     perm: admin[]
     icon: rex-icon fa-play-circle
     subpages:
+        design: { title: 'translate:videojs_design', icon: rex-icon fa-paint-brush }
         settings: { title: 'translate:videojs_settings' }
         help: { title: 'translate:videojs_help', icon: rex-icon fa-book }
 
@@ -21,4 +22,5 @@ default_config:
     rewrite_video: true
     rewrite_iframes: false
     consent: true
-    accent: ''
+    design: []
+    skin: default

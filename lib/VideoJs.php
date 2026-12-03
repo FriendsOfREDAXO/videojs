@@ -51,10 +51,10 @@ final class VideoJs
             $html = Embed::rewrite($html, ['video' => (bool) $addon->getConfig('rewrite_video', true), 'iframes' => (bool) $addon->getConfig('rewrite_iframes', false)]);
         }
         $html = Head::inject($html);
-        $accent = trim((string) $addon->getConfig('accent', ''));
-        if (1 === preg_match('~^#[0-9a-f]{6}$~i', $accent) && str_contains($html, 'data-videojs-base') && false !== ($pos = stripos($html, '</head>'))) {
-            // Akzentfarbe aus den Einstellungen – als Stylesheet-Regel, kein style-Attribut
-            $html = substr($html, 0, $pos) . '<style data-videojs-accent>:root{--videojs-accent:' . $accent . '}</style>' . substr($html, $pos);
+        // Gestaltung (Design-Seite) als Stylesheet-Regel – keine style-Attribute an den Playern
+        $css = \Klxm\VideojsBase\Design::css((array) $addon->getConfig('design', []));
+        if ('' !== $css && str_contains($html, 'data-videojs-base') && !str_contains($html, 'data-videojs-design') && false !== ($pos = stripos($html, '</head>'))) {
+            $html = substr($html, 0, $pos) . '<style data-videojs-design>' . $css . '</style>' . substr($html, $pos);
         }
 
         return $html;

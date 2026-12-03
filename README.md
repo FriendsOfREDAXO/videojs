@@ -87,6 +87,8 @@ Den Titel nimmt der Player aus dem Titel des Mediums. In der Detailansicht des M
 
 Die Umwandlung passiert im Ausgabefilter, vor dem von consent_kit. Stylesheet und Modul kommen nur auf Seiten mit Player.
 
+![Einstellungen: Videos aus Editoren und Datenschutz](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-einstellungen.png)
+
 ## Datenschutz und consent_kit
 
 Mit consent_kit (ab 1.9) erscheinen YouTube und Vimeo im 2-Klick-Platzhalter. Erst nach „Inhalt einmal laden“ oder
@@ -102,15 +104,25 @@ reicht, entscheidet eure Datenschutzberatung.
 
 ## Gestaltung
 
-Akzentfarbe in den Einstellungen, oder im Stylesheet der Website:
+Unter **Video.js → Gestaltung** stellt ihr das Aussehen aller Player ein – mit Vorschau an echten Videos und Audios aus
+dem Medienpool, auf hellem und dunklem Hintergrund:
 
-![Einstellungen: Videos aus Editoren, Datenschutz, Akzentfarbe](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-einstellungen.png)
+- **Aussehen:** *Milchglas* (Bedienleiste halbtransparent über dem Bild, Standard von Video.js) oder *Neutral* (schlicht, flach)
+- **Akzentfarbe** und **Schrift auf Akzentfarbe**, **Rahmen**, **Fokusrahmen**
+- **Ecken**, **Größe der Bedienelemente** (z. B. 18px für größere Schaltflächen), **Schrift**
 
+Leere Felder behalten den Standard von Video.js. Ungültige Werte werden markiert und nicht gespeichert.
+
+![Gestaltung: Aussehen, Farben, Ecken und Größe mit Live-Vorschau](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-gestaltung.png)
+
+Die Gestaltung erscheint als kleine Stylesheet-Regel (`:root{--videojs-accent:…}`) nur auf Seiten mit Player. Dieselben
+Variablen lassen sich auch im Stylesheet der Website setzen, etwa je Bereich:
 
 ```css
 :root {
     --videojs-accent: #0071a5;     /* Fortschritt, aktive Elemente */
     --videojs-radius: 8px;         /* Ecken */
+    --videojs-scale: 18px;         /* Größe der Bedienelemente */
     --videojs-font: inherit;       /* Schrift */
 }
 ```
