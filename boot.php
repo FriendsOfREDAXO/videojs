@@ -24,15 +24,20 @@ if (rex::isFrontend()) {
 }
 
 if (rex::isBackend() && rex::getUser()) {
-    // Vorschau in der Medienpool-Detailansicht und auf der Hilfe-Seite
-    if ('mediapool' === rex_be_controller::getCurrentPagePart(1) || 'videojs' === rex_be_controller::getCurrentPagePart(1)) {
-        rex_view::addCssFile((new RexAssets())->url('videojs.css'));
-        rex_view::setJsProperty('videojs_module', (new RexAssets())->url('videojs.js'));
-        rex_view::addCssFile($addon->getAssetsUrl('backend.css') . '?v=' . $addon->getVersion());
-        rex_view::addJsFile($addon->getAssetsUrl('backend.js') . '?v=' . $addon->getVersion());
-        if ('design' === rex_be_controller::getCurrentPagePart(2)) {
-            rex_view::addJsFile($addon->getAssetsUrl('design.js') . '?v=' . $addon->getVersion());
-        }
+    // Player im Backend: Medienpool-Detail, Hilfe, Gestaltung – und Vorschauen anderer AddOns (z. B. mediaplace), die
+    // per Ajax auf jeder Seite erscheinen können. Klein: Stylesheet + Lader; das Modul kommt erst mit dem ersten Player.
+    rex_view::addCssFile((new RexAssets())->url('videojs.css'));
+    rex_view::setJsProperty('videojs_module', (new RexAssets())->url('videojs.js'));
+    rex_view::addCssFile($addon->getAssetsUrl('backend.css') . '?v=' . $addon->getVersion());
+    rex_view::addJsFile($addon->getAssetsUrl('backend.js') . '?v=' . $addon->getVersion());
+    $design = VideoJs::designUrl();
+    if ('' !== $design) {
+        rex_view::addCssFile($design);
+    }
+    if ('videojs' === rex_be_controller::getCurrentPagePart(1) && 'design' === rex_be_controller::getCurrentPagePart(2)) {
+        rex_view::addJsFile($addon->getAssetsUrl('design.js') . '?v=' . $addon->getVersion());
     }
     rex_extension::register('MEDIA_DETAIL_SIDEBAR', VideoJs::mediaSidebar(...));
+    // mediaplace (ab 3.6): Player in der Vorschau des Detail-Panels
+    rex_extension::register('MEDIAPLACE_DETAIL_PLAYER', VideoJs::mediaplacePlayer(...));
 }

@@ -20,7 +20,7 @@ final class VideoJs
     }
 
     /** Für REX_VIDEOJS[…] */
-    public static function fromVar(string $src, string $title = '', string $poster = '', string $ratio = '', string $captions = '', string $lang = '', string $thumbnails = '', string $ambient = ''): string
+    public static function fromVar(string $src, string $title = '', string $poster = '', string $ratio = '', string $captions = '', string $lang = '', string $thumbnails = '', string $ambient = '', string $chapters = '', string $skin = '', string $class = ''): string
     {
         $player = Player::for($src)->title($title);
         if ('' !== $poster) {
@@ -33,8 +33,17 @@ final class VideoJs
             $code = '' !== $lang ? $lang : (new Rex\RexTexts())->language();
             $player->captions($captions, $code, strtoupper($code), true);
         }
+        if ('' !== $chapters) {
+            $player->chapters($chapters, '' !== $lang ? $lang : (new Rex\RexTexts())->language());
+        }
         if ('' !== $thumbnails) {
             $player->thumbnails($thumbnails);
+        }
+        if ('' !== $skin) {
+            $player->skin($skin);
+        }
+        if ('' !== $class) {
+            $player->addClass($class);
         }
         if ('' !== $ambient && '0' !== $ambient) {
             $player->ambient();
@@ -95,5 +104,20 @@ final class VideoJs
         }
 
         return $ep->getSubject() . '<div class="videojs-preview" data-videojs-preview>' . $player . '</div>';
+    }
+
+    /**
+     * mediaplace: Player statt <video> des Browsers im Detail-Panel. Audio bleibt beim Browser – die Bedienleiste von
+     * Video.js braucht mehr Breite, als das Panel hat.
+     */
+    public static function mediaplacePlayer(rex_extension_point $ep): string
+    {
+        $subject = (string) $ep->getSubject();
+        $name = (string) $ep->getParam('filename');
+        if ('' !== $subject || '' === $name || 'video' !== $ep->getParam('type')) {
+            return $subject;
+        }
+
+        return Player::for($name)->html();
     }
 }

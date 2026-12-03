@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-12-03
+
+- **mediaplace** (ab 3.6): Videos erscheinen im Detail-Panel im Player (Extension Point `MEDIAPLACE_DETAIL_PLAYER`). Audio bleibt dort beim Player des Browsers, weil das Panel zu schmal ist.
+- Backend: Das Player-Modul lädt von selbst nach, wenn ein Player per Ajax erscheint; die Gestaltung gilt auch im Backend.
+- `REX_VIDEOJS`: neue Argumente `chapters`, `skin` und `class`.
+- README: vollständige Anleitung für Module (REX_VIDEOJS), PHP, HTML/Editoren, CSS-Variablen und häufige Fragen.
+
 ## 1.0.0-beta.2 – 2026-12-03
 
 - Kern klxm/videojs_base 1.0.0-beta.8.
