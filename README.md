@@ -22,7 +22,7 @@ automatisch Player.
 - **Backend:** Vorschau im Medienpool und in [mediaplace](https://github.com/FriendsOfREDAXO/mediaplace)
 - Oberfläche in der Sprache der Seite, Tastaturbedienung, Fokusrahmen, keine Inline-Stile (CSP)
 
-![Wiedergabe mit Untertiteln und Bedienleiste](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/player-untertitel.jpg)
+![Wiedergabe mit Untertiteln](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/player-untertitel.jpg)
 
 ![Audio-Player](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/player-audio.png)
 
@@ -212,6 +212,10 @@ Den Titel nimmt der Player aus dem Titel des Mediums, das Seitenverhältnis aus 
 Medienpools erscheint eine Vorschau:
 
 ![Medienpool: Vorschau des Players und Feld „Vorschaubild (Video)“](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-medienpool.png)
+
+Mit [mediaplace](https://github.com/FriendsOfREDAXO/mediaplace) (ab 3.6) spielt das Detail-Panel Videos ebenfalls im Player ab:
+
+![mediaplace: Video im Player des Detail-Panels](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-mediaplace.png)
 
 ## Datenschutz und consent_kit
 

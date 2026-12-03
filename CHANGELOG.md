@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.5 – 2026-12-03
+
+- Kern klxm/videojs_base 1.0.0-beta.10: Der Audio-Player ist standardmäßig ebenfalls eckig und folgt der Einstellung „Ecken“.
+- README: neue Screenshots (eckig, ohne Balken, mediaplace).
+
 ## 1.0.0-beta.4 – 2026-12-03
 
 - Kern klxm/videojs_base 1.0.0-beta.9: auch mit strenger Content-Security-Policy (`style-src 'self'`) keine Meldungen mehr – der Player erzeugt keine Inline-Styles.
