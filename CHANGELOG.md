@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.4 – 2026-12-03
+
+- Kern klxm/videojs_base 1.0.0-beta.9: auch mit strenger Content-Security-Policy (`style-src 'self'`) keine Meldungen mehr – der Player erzeugt keine Inline-Styles.
+
 ## 1.0.0-beta.3 – 2026-12-03
 
 - **mediaplace** (ab 3.6): Videos erscheinen im Detail-Panel im Player (Extension Point `MEDIAPLACE_DETAIL_PLAYER`). Audio bleibt dort beim Player des Browsers, weil das Panel zu schmal ist.
