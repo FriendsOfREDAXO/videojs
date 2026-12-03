@@ -84,6 +84,8 @@ Den Titel nimmt der Player aus dem Titel des Mediums. In der Detailansicht des M
 - **CKEditor 5:** gleiches Speicherformat (`<figure class="media"><oembed>`).
 - Eingefügte **iframes** von YouTube/Vimeo bleiben standardmäßig, wie sie sind (consent_kit sperrt sie); in den
   Einstellungen lassen sie sich ebenfalls in Player umwandeln.
+- Zum Player wird nur ein `<video>` mit Bedienelementen (`controls`); Hintergrundvideos (`autoplay muted loop`) bleiben,
+  wie sie sind. Einzelne Elemente nehmt ihr mit `data-videojs="off"` aus.
 
 Die Umwandlung passiert im Ausgabefilter, vor dem von consent_kit. Stylesheet und Modul kommen nur auf Seiten mit Player.
 
@@ -111,7 +113,7 @@ dem Medienpool, auf hellem und dunklem Hintergrund:
 - **Akzentfarbe** und **Schrift auf Akzentfarbe**, **Rahmen**, **Fokusrahmen**
 - **Ecken**, **Größe der Bedienelemente** (z. B. 18px für größere Schaltflächen), **Schrift**
 
-Leere Felder behalten den Standard von Video.js. Ungültige Werte werden markiert und nicht gespeichert.
+Leere Felder behalten den Standard: eckig, Standbild und Video füllen den Player ohne Balken. Ungültige Werte werden markiert und nicht gespeichert.
 
 ![Gestaltung: Aussehen, Farben, Ecken und Größe mit Live-Vorschau](https://raw.githubusercontent.com/FriendsOfREDAXO/videojs/assets/backend-gestaltung.png)
 
@@ -125,6 +127,7 @@ Variablen lassen sich auch im Stylesheet der Website setzen, etwa je Bereich:
     --videojs-radius: 8px;         /* Ecken */
     --videojs-scale: 18px;         /* Größe der Bedienelemente */
     --videojs-font: inherit;       /* Schrift */
+    --videojs-fit: contain;        /* ganzes Bild zeigen, ggf. mit Balken (Standard: cover) */
 }
 ```
 

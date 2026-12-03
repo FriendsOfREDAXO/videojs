@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.2 – 2026-12-03
+
+- Kern klxm/videojs_base 1.0.0-beta.8.
+- Standard eckig und ohne Balken: Standbild und Video füllen den Player; das Seitenverhältnis kommt aus den Maßen im Medienpool.
+- Nur Videos mit Bedienelementen (`controls`) werden zum Player – Hintergrund- und Deko-Videos bleiben unverändert. Ausnahme je Element: `data-videojs="off"`.
+
 ## 1.0.0-beta.1 – 2026-12-03
 
 - Erste Fassung: Video.js 10 für REDAXO 5 auf dem gemeinsamen Kern [klxm/videojs_base](https://github.com/KLXM/videojs_base) 1.0.0-beta.6.
