@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.6 – 2026-12-03
+
+- Kern klxm/videojs_base 1.0.0-beta.11.
+- Gestaltung: neues Feld **Bildausschnitt** – *Füllen* (Standard, ohne Balken) oder *Ganz zeigen* (ggf. mit Balken).
+
 ## 1.0.0-beta.5 – 2026-12-03
 
 - Kern klxm/videojs_base 1.0.0-beta.10: Der Audio-Player ist standardmäßig ebenfalls eckig und folgt der Einstellung „Ecken“.

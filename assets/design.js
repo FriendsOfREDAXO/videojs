@@ -9,7 +9,8 @@
         var valid = {
             color: /^(#[0-9a-f]{3}|#[0-9a-f]{6}|#[0-9a-f]{8}|(rgb|rgba|hsl|hsla|oklch)\([\d\s.,%\/+-]{1,60}\))$/i,
             length: /^\d{1,3}(\.\d{1,3})?(px|rem|em|%)$/,
-            font: /^[\w\s,"'.-]{1,200}$/
+            font: /^[\w\s,"'.-]{1,200}$/,
+            keyword: /^[a-z-]{1,40}$/
         };
         function apply() {
             var rules = [];

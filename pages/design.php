@@ -40,6 +40,14 @@ foreach (Design::VARIABLES as $name => [$type, $default]) {
     $help = rex_i18n::msg('videojs_var_' . str_replace('-', '_', $name) . '_help');
     $placeholder = '' !== $default ? $default : rex_i18n::msg('videojs_design_default');
     $input = '<input type="text" class="form-control" id="' . $id . '" name="vars[' . $name . ']" value="' . rex_escape($value) . '" placeholder="' . rex_escape($placeholder) . '" data-videojs-var="--videojs-' . $name . '" data-type="' . $type . '" spellcheck="false" autocomplete="off">';
+    if ('keyword' === $type) {
+        // Auswahl statt Freitext: leer = Standard der Hülle (z. B. cover)
+        $options = '<option value="">' . rex_escape(rex_i18n::msg('videojs_design_default') . ' (' . $default . ')') . '</option>';
+        foreach (Design::KEYWORDS[$name] ?? [] as $word) {
+            $options .= '<option value="' . rex_escape($word) . '"' . ($word === $value ? ' selected' : '') . '>' . rex_i18n::msg('videojs_var_' . str_replace('-', '_', $name) . '_' . $word) . '</option>';
+        }
+        $input = '<select class="form-control" id="' . $id . '" name="vars[' . $name . ']" data-videojs-var="--videojs-' . $name . '" data-type="keyword">' . $options . '</select>';
+    }
     if ('color' === $type) {
         $input = '<div class="input-group"><span class="input-group-addon videojs-swatch-wrap"><input type="color" class="videojs-swatch" value="' . rex_escape(1 === preg_match('~^#[0-9a-f]{6}$~i', $value) ? $value : '#ffffff') . '" aria-label="' . $label . '" tabindex="-1" data-for="' . $id . '"></span>' . $input . '</div>';
     }

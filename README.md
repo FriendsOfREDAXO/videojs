@@ -239,6 +239,7 @@ dem Medienpool, auf hellem und dunklem Hintergrund:
 - **Aussehen:** *Milchglas* (Bedienleiste halbtransparent über dem Bild, Standard von Video.js) oder *Neutral* (schlicht, flach)
 - **Akzentfarbe** und **Schrift auf Akzentfarbe**, **Rahmen**, **Fokusrahmen**
 - **Ecken**, **Größe der Bedienelemente** (z. B. 18px für größere Schaltflächen), **Schrift**
+- **Bildausschnitt:** *Füllen* (ohne Balken, Standard) oder *Ganz zeigen* (ggf. mit Balken)
 
 Leere Felder behalten den Standard: eckig, Standbild und Video füllen den Player ohne Balken. Ungültige Werte werden
 markiert und nicht gespeichert.
