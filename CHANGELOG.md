@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.7 – 2026-12-28
+
+- Kern klxm/videojs_base 1.0.0-beta.13: Auf iPhone und iPad starten Videos mit Untertiteln, Kapiteln oder Vorschaubildern wieder. Safari auf iOS lud die Datei, spielte sie aber nicht ab, solange `<track>`-Elemente im Video standen. Die Spuren kommen jetzt erst beim Start dazu, die Untertitel-Auswahl erscheint dann wie gewohnt.
+- Kern 1.0.0-beta.12 enthalten: optionaler Port für Standbilder von YouTube und Vimeo (`Ports::registerStills()`), in dieser Hülle nicht belegt.
+
 ## 1.0.0-beta.6 – 2026-12-03
 
 - Kern klxm/videojs_base 1.0.0-beta.11.

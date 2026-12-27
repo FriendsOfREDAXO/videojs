@@ -245,7 +245,10 @@ final class Player
                     . ('' !== (string) ($source['type'] ?? '') ? ' type="' . self::e((string) $source['type']) . '"' : '')
                     . ('' !== (string) ($source['media'] ?? '') ? ' media="' . self::e((string) $source['media']) . '"' : '') . '>';
             }
-            $inner .= self::trackTags(array_map(fn (array $t): array => ['src' => $this->url($t['src'])] + $t, $tracks), $isAudio ? '' : $this->url($this->thumbnails));
+            $trackTags = self::trackTags(array_map(fn (array $t): array => ['src' => $this->url($t['src'])] + $t, $tracks), $isAudio ? '' : $this->url($this->thumbnails));
+            // iOS Safari loads a <video> with <track> children but never starts it (also without Video.js). The tracks
+            // wait in a template and join the video once it plays (videojs.js).
+            $inner .= '' === $trackTags || $isAudio ? $trackTags : '<template data-videojs-tracks>' . $trackTags . '</template>';
             $inner .= self::fallback($sources, $title, $isAudio) . '</' . $tag . '>';
         }
 
@@ -258,8 +261,11 @@ final class Player
         $service = $detected['kind'];
         $id = (string) ($detected['id'] ?? '');
         $poster = '' !== $this->poster ? $this->url($this->poster) : '';
+        // still from the own server: consent port first (consent_kit), otherwise the stills port of the host
         if ('' === $poster && Ports::hasConsent()) {
             $poster = (string) Ports::consent()->poster($service, $id);
+        } elseif ('' === $poster && '' !== $id && Ports::hasStills()) {
+            $poster = (string) Ports::stills()->still($service, $id);
         }
         $tag = $service . '-video';
         $inner = '<' . $tag . ' src="' . self::e($detected['url']) . '" preload="none"'
